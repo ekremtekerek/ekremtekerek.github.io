@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kafa Tenisi</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background: radial-gradient(circle at 50% 30%, #2f6bff, #10213f 70%); color: #fff; text-align: center; padding: 24px; }
+  main { max-width: 420px; width: 100%; }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  p { margin: .3rem 0 1.2rem; opacity: .9; }
+  .code { font-size: 3.4rem; font-weight: 900; letter-spacing: .4rem; color: #ffd23f; margin: .6rem 0 1.4rem; }
+  a.btn { display: block; padding: 16px; border-radius: 16px; font-weight: 800; font-size: 1.1rem; text-decoration: none; margin: 12px 0; }
+  .play { background: linear-gradient(#9be34a, #4fb51f); color: #10213f; box-shadow: 0 6px 0 #2e7a0e; }
+  .store { background: rgba(255,255,255,.14); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Kafa Tenisi</h1>
+  <p id="lead"></p>
+  <div class="code" id="code"></div>
+  <a class="btn play" id="open" href="#"></a>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.kafatenisi.app"></a>
+</main>
+<script>
+  // Room invite: #1234 -> opens the game on that room (kafatenisi://room/1234),
+  // or Google Play when the game is not installed.
+  const T = {
+    tr: ['Arkadaşın seni maça çağırıyor!', 'Oyunu aç ve katıl', "Google Play'den indir"],
+    en: ['Your friend invites you to a match!', 'Open the game and join', 'Get it on Google Play'],
+    de: ['Dein Freund lädt dich zum Match ein!', 'Spiel öffnen und beitreten', 'Bei Google Play holen'],
+    fr: ['Ton ami t’invite à un match !', 'Ouvrir le jeu et rejoindre', 'Disponible sur Google Play'],
+    es: ['¡Tu amigo te invita a un partido!', 'Abrir el juego y unirse', 'Descárgalo en Google Play'],
+    pt: ['Seu amigo te chamou para uma partida!', 'Abrir o jogo e entrar', 'Baixe no Google Play'],
+    it: ['Il tuo amico ti invita a una partita!', 'Apri il gioco e unisciti', 'Scarica su Google Play'],
+    pl: ['Znajomy zaprasza cię na mecz!', 'Otwórz grę i dołącz', 'Pobierz z Google Play'],
+    nl: ['Je vriend nodigt je uit voor een wedstrijd!', 'Open de game en doe mee', 'Download via Google Play'],
+    id: ['Temanmu mengajakmu bertanding!', 'Buka game dan gabung', 'Unduh di Google Play'],
+    ru: ['Друг зовёт тебя на матч!', 'Открыть игру и войти', 'Скачать в Google Play'],
+    uk: ['Друг кличе тебе на матч!', 'Відкрити гру та приєднатися', 'Завантажити з Google Play'],
+    ar: ['صديقك يدعوك إلى مباراة!', 'افتح اللعبة وانضم', 'نزّلها من Google Play'],
+    hi: ['तुम्हारा दोस्त तुम्हें मैच के लिए बुला रहा है!', 'गेम खोलें और जुड़ें', 'Google Play से पाएं'],
+    ja: ['友達が試合に招待しています！', 'ゲームを開いて参加', 'Google Play で入手'],
+    ko: ['친구가 경기에 초대했어요!', '게임 열고 참가하기', 'Google Play에서 받기'],
+    th: ['เพื่อนชวนคุณมาแข่ง!', 'เปิดเกมแล้วเข้าร่วม', 'ดาวน์โหลดบน Google Play'],
+    vi: ['Bạn của bạn mời bạn vào trận!', 'Mở game và tham gia', 'Tải trên Google Play'],
+    zh: ['好友邀请你来比赛！', '打开游戏并加入', '在 Google Play 下载'],
+  };
+  const lang = (navigator.language || 'en').toLowerCase();
+  const key = lang.startsWith('zh') ? 'zh' : lang.slice(0, 2);
+  const [lead, open, store] = T[key] || T.en;
+  document.documentElement.lang = key;
+  if (key === 'ar') document.documentElement.dir = 'rtl';
+  const code = (/^#?(\d{4})$/.exec(location.hash) || [])[1] || '';
+  const storeUrl = 'https://play.google.com/store/apps/details?id=com.kafatenisi.app';
+  document.getElementById('lead').textContent = lead;
+  document.getElementById('code').textContent = code;
+  document.getElementById('store').textContent = store;
+  const btn = document.getElementById('open');
+  btn.textContent = open;
+  const android = /android/i.test(navigator.userAgent);
+  const target = code && android
+    ? 'intent://room/' + code + '#Intent;scheme=kafatenisi;package=com.kafatenisi.app;S.browser_fallback_url=' + encodeURIComponent(storeUrl) + ';end'
+    : storeUrl;
+  btn.href = target;
+  // Try once right away; the button stays for browsers that block it.
+  if (code && android) location.href = target;
+</script>
+</body>
+</html>
